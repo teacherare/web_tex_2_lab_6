@@ -15,15 +15,15 @@ function emailYubor($oluvchiEmaili, $oluvchi, $holatMatni)
         $mail->SMTPAuth   = true;
 
         // Testda ishlagan emailingiz va App Password shu yerga yoziladi
-        $mail->Username   = "forstudentsand@gmail.com";
-        $mail->Password   = "knvgqrozjiemzglf";
+        $mail->Username   = "";
+        $mail->Password   = ".....";
 
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
         $mail->CharSet = "UTF-8";
 
-        $mail->setFrom("forstudentsand@gmail.com", "Buyurtma tizimi");
+        $mail->setFrom("", "Buyurtma tizimi");
         $mail->addAddress($oluvchiEmaili, $oluvchi);
 
         $safeName = htmlspecialchars($oluvchi, ENT_QUOTES, "UTF-8");
