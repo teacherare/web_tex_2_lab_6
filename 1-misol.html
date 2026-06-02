@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+}
+
+.progress {
+  height: 5px;
+  background: #ddd;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  height: 5px;
+  width: 0%;
+  background: orange;
+  transition: 0.3s;
+}
+  </style>
+</head>
+
+<body>
+
+  <div id="formWizard">
+
+    <!-- Progress -->
+    <div class="progress">
+      <div class="progress-bar"></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step active">
+      <label>Tort turi:</label>
+      <select>
+        <option>Tug'ilgan kun uchun</option>
+      </select>
+
+      <label>Narxi:</label>
+      <input type="text">
+
+      <button class="next">Next</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <label>Tort rasmi:</label>
+      <input type="file">
+
+      <button class="back">Back</button>
+      <button class="next">Next</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <label>Xususiyati:</label>
+      <textarea></textarea>
+
+      <button class="back">Back</button>
+      <button type="submit">Saqlash</button>
+    </div>
+
+  </div>
+
+  <script src="js/jquery.min.js"></script>
+  <script>
+    let currentStep = 0;
+let steps = $(".step");
+
+showStep(currentStep);
+
+function showStep(index){
+  steps.removeClass("active").hide();
+  $(steps[index]).fadeIn().addClass("active");
+
+  updateProgress(index);
+}
+
+// Next
+$(".next").click(function(){
+  if(currentStep < steps.length - 1){
+    currentStep++;
+    showStep(currentStep);
+  }
+});
+
+// Back
+$(".back").click(function(){
+  if(currentStep > 0){
+    currentStep--;
+    showStep(currentStep);
+  }
+});
+
+// Progress bar
+function updateProgress(index){
+  let percent = ((index + 1) / steps.length) * 100;
+  $(".progress-bar").css("width", percent + "%");
+}
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Pagination</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="row row-cols-1 row-cols-sm-2 my-5">
+      <div class="col">
+        <label for="a" class="form-label">Tort id raqami bo'yicha tartiblash</label>
+        <select name="a" id="a" class="form-select">
+          <option value="">Tartiblash yo'q</option>
+          <option value="ASC">O'sish tatribida</option>
+          <option value="DESC">Kamayish tartibida</option>
+        </select>
+      </div>
+      <div class="col">
+        <label for="b" class="form-label">Ismi bo'yicha qidirish</label>
+        <input type="text" name="b" id="b" class="form-control">
+      </div>
+    </div>
+  </div>
+  <h2>Buyurtmalar ro'yxati</h2>
+
+  <div id="natija">
+    Ma'lumot yuklanmoqda...1
+  </div>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>
